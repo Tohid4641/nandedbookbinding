@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import './Inquiry.css';
+import { submitInquiry } from "../api";
 
 const Inquiry = () => {
   const [formData, setFormData] = useState({
@@ -67,17 +68,9 @@ const Inquiry = () => {
     setStatus({ loading: true, type: "", message: "" });
 
     try {
-      const response = await fetch("http://localhost:4000/api/inquiry", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
+      const { ok, data } = await submitInquiry(formData);
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
+      if (ok && data.success) {
         setStatus({
           loading: false,
           type: "success",
