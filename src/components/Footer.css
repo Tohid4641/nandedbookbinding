@@ -1,0 +1,25 @@
+/* ------------------------------------------------------------------------------------------------------ */
+/* Footer */
+/* ------------------------------------------------------------------------------------------------------ */
+
+.footer {
+  background-color: var(--primary-light);
+  border-top: 1px solid var(--border-gold);
+  color: var(--text-light);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 400;
+  width: 100%;
+  margin-top: auto; /* Pushes footer to bottom if content is short */
+  z-index: 10;
+}
+
+.footer p {
+  color: var(--text-muted);
+}
+
+.footer span.gold-text {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
