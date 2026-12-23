@@ -6,6 +6,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    mobile: "",
     message: ""
   });
 
@@ -27,11 +28,20 @@ const Contact = () => {
     e.preventDefault();
     
     // Basic validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim() || !formData.message.trim()) {
       setStatus({
         loading: false,
         type: "error",
         message: "Please fill out all fields."
+      });
+      return;
+    }
+
+    if (!/^\d{10}$/.test(formData.mobile.trim())) {
+      setStatus({
+        loading: false,
+        type: "error",
+        message: "Mobile number must be a valid 10-digit number."
       });
       return;
     }
@@ -47,7 +57,7 @@ const Contact = () => {
           type: "success",
           message: "Thank you! Your message has been sent successfully."
         });
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", mobile: "", message: "" });
       } else {
         setStatus({
           loading: false,
@@ -155,6 +165,22 @@ const Contact = () => {
                     className="form-control"
                     placeholder="Enter your email"
                     value={formData.email}
+                    onChange={handleChange}
+                    disabled={status.loading}
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="mobile" className="form-label">Mobile Number</label>
+                  <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    className="form-control"
+                    placeholder="Enter your 10-digit mobile number"
+                    maxLength="10"
+                    value={formData.mobile}
                     onChange={handleChange}
                     disabled={status.loading}
                     required
